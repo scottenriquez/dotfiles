@@ -1,0 +1,8 @@
+{{- $machineType := promptStringOnce . "machineType" "Machine type (work or personal)" "personal" -}}
+{{- $gitName := promptStringOnce . "gitName" "Git user name" "Scottie Enriquez" -}}
+{{- $gitEmail := promptStringOnce . "gitEmail" "Git email address" "" -}}
+
+[data]
+machineType = {{ $machineType | quote }}
+gitName = {{ $gitName | quote }}
+gitEmail = {{ $gitEmail | quote }}
