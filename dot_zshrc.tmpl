@@ -10,7 +10,8 @@ export PATH="$PATH:$HOME/bin:$HOME/.fzf/bin"
 
 if [[ -z "$TMUX" && -o interactive && -t 1 && -z "$INTELLIJ_ENVIRONMENT_READER" ]]; then
   export TMUX_CONF="$HOME/.tmux.conf"
-  username=$(basename "$HOME")
+  username="$(basename "$HOME" | tr -c '[:alnum:]_-' '_')"
+  username="${username%_}"
   if command -v tmux >/dev/null 2>&1; then
     exec env TMUX_TMPDIR=/tmp tmux -u2 -f "$TMUX_CONF" new-session -As "$username" -c "$HOME"
   else
