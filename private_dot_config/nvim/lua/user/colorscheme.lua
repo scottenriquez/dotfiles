@@ -1,6 +1,7 @@
+vim.o.background = "dark"
 vim.cmd [[
 try
-  colorscheme catppuccin-mocha
+  colorscheme everforest
 catch /^Vim\%((\a\+)\)\=:E185/
   colorscheme default
   set background=dark

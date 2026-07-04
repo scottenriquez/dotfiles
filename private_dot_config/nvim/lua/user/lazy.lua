@@ -15,14 +15,12 @@ vim.g.maplocalleader = " "
 require("lazy").setup({
   { import = 'user.plugins' },  -- imports your existing plugins
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "sainnhe/everforest",
     lazy = false,
     priority = 1000,
     config = function()
-      require("catppuccin").setup({
-        flavour = "mocha",
-      })
+      vim.g.everforest_background = "hard"
+      vim.g.everforest_better_performance = 1
     end,
   },
 })
